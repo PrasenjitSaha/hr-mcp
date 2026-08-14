@@ -1,0 +1,32 @@
+# Render Blueprint — provisions the HR MCP server on Render's free plan.
+# Docs: https://render.com/docs/blueprint-spec
+#
+# After pushing this repo to GitHub:
+#   1. Go to https://dashboard.render.com/blueprints
+#   2. Click "New Blueprint Instance", select your repo, confirm.
+#   3. Render will auto-generate HR_MCP_AUTH_TOKEN — copy it from the
+#      service's Environment tab; you'll pass it in Authorization headers.
+#
+# The free plan spins down after 15 minutes of inactivity (cold start ~30 s
+# on the next request). Upgrade to the paid Starter tier for always-on.
+
+services:
+  - type: web
+    name: hr-mcp
+    runtime: python
+    plan: free
+    region: singapore            # pick the closest region to your users
+    branch: main
+    buildCommand: pip install -e .
+    startCommand: python run.py
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: HR_MCP_HOST
+        value: 0.0.0.0
+      - key: HR_MCP_LOG_LEVEL
+        value: INFO
+      - key: HR_MCP_AUTH_TOKEN
+        generateValue: true      # Render mints a strong random token
+      - key: PYTHON_VERSION
+        value: 3.11.9

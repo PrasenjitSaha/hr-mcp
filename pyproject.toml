@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hr-mcp"
+version = "0.1.0"
+description = "MCP server exposing HR system capabilities (leave, benefits, lifecycle, learning, performance, travel & expense, policies, FAQ)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "HR MCP" }]
+dependencies = [
+    "mcp[cli]>=1.2",
+    "pydantic>=2.6",
+    "uvicorn>=0.29",
+]
+
+[project.scripts]
+hr-mcp = "hr_mcp.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
