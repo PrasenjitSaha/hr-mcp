@@ -42,8 +42,8 @@ def seed(store) -> None:
 
 def _seed_employees(store) -> None:
     employees = [
-        Employee(id="E001", name="Aarav Sharma", email="aarav.sharma@example.com",
-                 department="Engineering", role="Senior Engineer",
+        Employee(id="E001", name="Prasenjit Saha", email="prasenjit-s@devcoe.onmicrosoft.com",
+                 department="Engineering", role="AI Engineer",
                  manager_id="E005", hire_date=date(2021, 3, 15),
                  location="Bengaluru", skills=["python", "aws", "microservices"]),
         Employee(id="E002", name="Priya Nair", email="priya.nair@example.com",
