@@ -28,5 +28,9 @@ services:
         value: INFO
       - key: HR_MCP_AUTH_TOKEN
         generateValue: true      # Render mints a strong random token
+      # DNS-rebinding protection: the public hostname MUST appear here.
+      # Update this if you rename the service or bind a custom domain.
+      - key: HR_MCP_ALLOWED_HOSTS
+        value: hr-mcp.onrender.com
       - key: PYTHON_VERSION
         value: 3.11.9

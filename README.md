@@ -48,6 +48,7 @@ Configure via env vars (see `.env.example`):
 - `HR_MCP_PORT` (default `8765`; `PORT` is honored first for PaaS hosts)
 - `HR_MCP_LOG_LEVEL` (default `INFO`)
 - `HR_MCP_AUTH_TOKEN` — when set, every request to `/mcp` must include `Authorization: Bearer <token>`. `/healthz` is always open.
+- `HR_MCP_ALLOWED_HOSTS` — comma-separated Host headers FastMCP will accept (DNS-rebinding protection). **Required on any public deployment** (e.g. `hr-mcp.onrender.com`). Symptom if missing: `Error POSTing to endpoint: Invalid Host header` / HTTP 421.
 
 ## Try it with the MCP Inspector
 
