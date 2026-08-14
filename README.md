@@ -104,8 +104,9 @@ git add .
 git commit -m "Initial commit: HR MCP server"
 
 # Create the empty repo on GitHub first (via the website or `gh repo create`),
-# then push:
-git remote add origin https://github.com/<your-user>/hr-mcp.git
+# then push: #PrasenjitSaha
+# git remote add origin https://github.com/<your-user>/hr-mcp.git
+git remote add origin https://github.com/PrasenjitSaha/hr-mcp.git
 git branch -M main
 git push -u origin main
 ```
